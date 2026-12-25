@@ -18,12 +18,10 @@ export default function LinkItem(props: LinkItemProps) {
 
   const internalButton = (
     <span>
-      <Link href={linkUrl}>
-        <a onClick={onClick} className={className}>
-          { icon === 'chevron-left' && <ChevronLeft />}
-          {linkText}
-          { icon === 'chevron-right' && <ChevronRight />}
-        </a>
+      <Link href={linkUrl} onClick={onClick} className={className}>
+        { icon === 'chevron-left' && <ChevronLeft />}
+        {linkText}
+        { icon === 'chevron-right' && <ChevronRight />}
       </Link>
     </span>
   );

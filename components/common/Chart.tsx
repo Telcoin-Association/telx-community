@@ -9,7 +9,7 @@ const isServer = () => typeof window === `undefined`;
 
 export interface ChartProps {
     title?: string;
-    chart_data?: Array<object>;
+    chart_data?: Array<{ timeline: string; [key: string]: unknown }>;
     value_keys?: Array<string>;
 }
 
@@ -18,13 +18,13 @@ const currentSize = {
     height: 500,
 };
 
-let chartRef = null;
+let chartRef: uPlot | null = null;
 
-const numberWithCommas = function (x) {
+const numberWithCommas = function (x: number) {
     return x.toFixed(2).replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 };
 
-const generateOptions = function (opts) {
+const generateOptions = function (opts: { valueKeys: string[] }) {
     const { valueKeys } = opts;
     const dummyPlugin = (): uPlot.Plugin => ({
         hooks: {
@@ -35,7 +35,7 @@ const generateOptions = function (opts) {
         },
     });
 
-    const series = valueKeys.map((vk) => {
+    const series = valueKeys.map<uPlot.Series>((vk) => {
         return {
             label: getTooltipLabelByKey(vk),
             stroke: "rgba(20, 200, 255, 0.9)",
@@ -63,18 +63,18 @@ const generateOptions = function (opts) {
 };
 
 export default function Chart(props: ChartProps) {
-    let { title, chart_data, value_keys } = props;
+    let { title, chart_data = [], value_keys } = props;
 
-    const chartContainer = React.createRef();
+    const chartContainer = React.createRef<HTMLDivElement>();
 
     const valueKeys = value_keys || [];
 
     const timeline = chart_data.map((c) => Math.floor(new Date(c.timeline).getTime() / 1000));
-    const values = [];
+    const values = valueKeys.map((key) =>
+        chart_data.map((point) => point[key] as number | null | undefined)
+    );
 
-    valueKeys.forEach((vk) => values.push(chart_data?.map((c) => c[vk])));
-
-    const chartData = [timeline, ...values];
+    const chartData: uPlot.AlignedData = [timeline, ...values];
 
     const options = generateOptions({ valueKeys });
 

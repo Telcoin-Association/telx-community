@@ -84,8 +84,8 @@ export default function AnalyticsChartSection(props: AnalyticsChartSectionProps)
     const [chartData, setChartData] = React.useState(defaultChartData);
 
     const [selectedPools, setSelectedPools] = React.useState([]);
-    const [selectedProtocol, setSelectedProtocol] = React.useState(null);
-    const [selectedType, setSelectedType] = React.useState(null);
+    const [selectedProtocol, setSelectedProtocol] = React.useState<(typeof protocols)[number] | null>(null);
+    const [selectedType, setSelectedType] = React.useState<(typeof types)[number] | null>(null);
     const [selectedOutput, setSelectedOutput] = React.useState(outputTypes[0]);
 
     async function getChartData() {
