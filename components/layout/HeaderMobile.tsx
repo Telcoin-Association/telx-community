@@ -12,10 +12,8 @@ export default function HeaderMobile(props: HeaderMobileProps) {
 
   return (
     <div id="header-mobile">
-      <Link href="/">
-        <a>
-          <h4>TELx Community</h4>
-        </a>
+      <Link href="/" passHref>
+        <h4>TELx Community</h4>
       </Link>
       <div onClick={() => !toggleMobileNavOpen(!mobileNavOpen)}>
         <MenuIcon size={24} />

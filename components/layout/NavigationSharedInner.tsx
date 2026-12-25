@@ -17,10 +17,8 @@ export default function NavigationSharedInner(props: NavigationSharedInnerProps)
     >
       <div className="navigation-shared-inner-skrim">
         <div className="nsi-logo-wrapper">
-          <Link href="/">
-            <a onClick={() => toggleMobileNavOpen(false)}>
-              <h1>TELx Community</h1>
-            </a>
+          <Link href="/" passHref onClick={() => toggleMobileNavOpen(false)}>
+            <h1>TELx Community</h1>
           </Link>
         </div>
 
